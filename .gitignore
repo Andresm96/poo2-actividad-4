@@ -1,0 +1,12 @@
+# Clases compiladas
+out/
+bin/
+*.class
+
+# Base de datos que se crea al ejecutar
+*.db
+
+# Archivos del editor y del sistema
+.vscode/
+.idea/
+Thumbs.db
