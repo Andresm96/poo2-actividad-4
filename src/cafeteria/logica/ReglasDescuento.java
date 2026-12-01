@@ -9,10 +9,10 @@ package cafeteria.logica;
  */
 public final class ReglasDescuento {
 
-    public static final double MONTO_MINIMO = 10.0;   // dólares
-    public static final double PORCENTAJE = 0.15;     // 15 %
+    public static final double MONTO_MINIMO = 10_000;   // pesos colombianos
+    public static final double PORCENTAJE = 0.15;       // 15 %
 
-    /** Si el total es mayor a $10 se descuenta el 15 %; si no, el 0 %. */
+    /** Si el total es mayor a $10.000 se descuenta el 15 %; si no, el 0 %. */
     public static final ReglaDescuento QUINCE_POR_CIENTO =
             total -> total > MONTO_MINIMO ? total * PORCENTAJE : 0.0;
 

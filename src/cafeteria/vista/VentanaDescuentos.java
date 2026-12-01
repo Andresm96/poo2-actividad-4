@@ -31,8 +31,8 @@ public class VentanaDescuentos extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private static final Locale COLOMBIA = Locale.forLanguageTag("es-CO");
-    /** Hasta 9 cifras y, si quiere, coma o punto con 1 o 2 decimales. */
-    private static final String FORMATO_MONTO = "\\d{1,9}([.,]\\d{1,2})?";
+    /** Pesos enteros: 25000 o 25.000 (puntos de miles), hasta 999.999.999. */
+    private static final String FORMATO_MONTO = "\\d{1,9}|\\d{1,3}(\\.\\d{3}){1,2}";
 
     private final transient CalculadoraDescuentos calculadora;
     private final transient ConexionBD conexionBD;
@@ -61,7 +61,7 @@ public class VentanaDescuentos extends JFrame {
         panelPrincipal.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
 
         JPanel panelEntrada = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        panelEntrada.add(new JLabel("Monto total del pedido ($):"));
+        panelEntrada.add(new JLabel("Monto total del pedido (pesos):"));
         panelEntrada.add(campoMonto);
         panelEntrada.add(botonCalcular);
 
@@ -92,7 +92,6 @@ public class VentanaDescuentos extends JFrame {
         escribir("=== Menú de la cafetería ===");
         menu.forEach(producto -> escribir(String.format(COLOMBIA, "%-44s %8s",
                 producto.descripcion(), dinero(producto.getPrecio()))));
-        escribir("Pedidos de más de $10 tienen 15 % de descuento.");
         escribir("");
     }
 
@@ -120,15 +119,15 @@ public class VentanaDescuentos extends JFrame {
             escribir("");
             return;
         }
-        // Solo números, con coma o punto y máximo dos decimales. Así no pasan
-        // textos que Java sí convierte, como "NaN", "Infinity" o "10d".
+        // Solo pesos enteros, con o sin puntos de miles. Así no pasan textos
+        // que Java sí convierte en número, como "NaN", "Infinity" o "10d".
         if (!texto.matches(FORMATO_MONTO)) {
             escribir("Aviso: \"" + texto + "\" no es un monto válido. "
-                    + "Escriba solo números (máximo dos decimales), por ejemplo 12,50");
+                    + "Escriba el valor en pesos, sin decimales, por ejemplo 25000 o 25.000");
             escribir("");
             return;
         }
-        double monto = Double.parseDouble(texto.replace(',', '.'));
+        double monto = Double.parseDouble(texto.replace(".", ""));
 
         // 2. Aplicar la lógica lambda (la calculadora usa la regla del 15 %).
         double descuento = calculadora.calcularDescuento(monto);
@@ -172,6 +171,6 @@ public class VentanaDescuentos extends JFrame {
     }
 
     private static String dinero(double valor) {
-        return String.format(COLOMBIA, "$%,.2f", valor);
+        return String.format(COLOMBIA, "$%,.0f", valor);
     }
 }

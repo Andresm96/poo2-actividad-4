@@ -2,7 +2,7 @@ package cafeteria.modelo;
 
 import java.util.List;
 
-/** Productos que vende la cafetería hoy. */
+/** Productos que vende la cafetería hoy (precios en pesos colombianos). */
 public final class Menu {
 
     private Menu() {
@@ -11,11 +11,11 @@ public final class Menu {
 
     public static List<Producto> productosDelDia() {
         return List.of(
-                new Bebida("Café americano", 2.50, 12, true),
-                new Bebida("Chocolate", 3.00, 12, true),
-                new Bebida("Jugo de mora", 3.20, 16, false),
-                new Comida("Pandebono", 1.80, true),
-                new Comida("Sándwich de pollo", 6.50, false),
-                new Comida("Ensalada de frutas", 4.00, true));
+                new Bebida("Tinto", 2_000, 7, true),
+                new Bebida("Café con leche", 4_000, 12, true),
+                new Bebida("Jugo de mora", 5_500, 16, false),
+                new Comida("Pandebono", 3_000, true),
+                new Comida("Empanada de carne", 3_000, false),
+                new Comida("Sándwich de pollo", 12_000, false));
     }
 }

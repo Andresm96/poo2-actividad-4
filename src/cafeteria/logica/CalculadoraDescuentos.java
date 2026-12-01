@@ -37,8 +37,8 @@ public class CalculadoraDescuentos {
         return redondear(total - calcularDescuento(total));
     }
 
-    /** Deja el valor con dos decimales (centavos). */
+    /** Deja el valor en pesos enteros (en Colombia no se usan centavos). */
     private static double redondear(double valor) {
-        return Math.round(valor * 100.0) / 100.0;
+        return Math.round(valor);
     }
 }
